@@ -72,13 +72,13 @@ The weapon’s name stays beside its card. “Max 12” means the sabre can next
 
 ## Animated adventures
 
-The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Each **Watch** link opens the adventure directly in a browser. You can watch without an account or plugin.
+The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Click a screenshot to watch in your browser, download the standalone HTML for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
 
 <!-- gallery:start -->
 The first short hasn’t been released yet.
 <!-- gallery:end -->
 
-[Publish an adventure](adventures/README.md#publish-a-short)
+[Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)
 
 ## Frequently asked questions
 
