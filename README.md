@@ -2,24 +2,28 @@
   <img src="plugins/openai/scoundrel-narrator/assets/icon.png" width="96" alt="A spade framing a dungeon door">
 </p>
 
-# Scoundrel Dungeon Card Game for ChatGPT
+# Scoundrel Dungeon Card Game
 
-Play **Scoundrel**, a solo roguelike card game, with ChatGPT as your dungeon master. Deal a real deck of playing cards or ask for a virtual one. You make the decisions. The narrator gives each monster a personality and tracks your health, weapon, dungeon progress and score.
+**Scoundrel** is a solo roguelike card game where a deck of playing cards becomes a dungeon. Deal your own cards or let an AI dungeon master shuffle a virtual deck. You choose what to fight, what to carry and when to flee. The narrator gives each monster a personality and tracks your health, weapon, progress and score.
 
-**[Download the ChatGPT plugin · v0.2.4](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Source](plugins/openai/scoundrel-narrator/)
+[Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
 
 > The king of spades draws a finger across the edge of his sword. Somewhere behind him, a rat tries the same thing with a spoon.
 
 ## How to install the Scoundrel plugin
 
-1. Download [scoundrel-upload-0.2.4.zip](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip) and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
-2. Open [ChatGPT on the web](https://chatgpt.com/), go to **Plugins → Add ZIP file** and choose the downloaded file. Complete the installation if prompted.
+### OpenAI
+
+**[Download the ChatGPT plugin · v0.2.4 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [Install in Codex](plugins/openai/README.md#install-from-source) · [Source code](plugins/openai/scoundrel-narrator/)
+
+1. Download `scoundrel-upload-0.2.4.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
+2. In [ChatGPT on the web](https://chatgpt.com/), open **Plugins → Add ZIP file**, choose the file and complete the installation if prompted.
 3. In a new chat, type **@** or select **+** and choose **Scoundrel Dungeon Card Game** by **Sy Zygy**.
-4. Say or type **“Let’s play Scoundrel. You deal.”**
+4. Say or type **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
 
-For a first game, try **“Teach me as we play. You deal.”** For a tabletop session, try live voice with a physical deck. You can keep your hands on the cards and call out each move.
+For your first run, try **“Teach me as we play. You deal.”** With a physical deck, try ChatGPT’s live voice mode so you can call out moves while keeping your hands on the cards.
 
-**Missing the upload option?** Availability depends on your account and workspace permissions. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). ZIP imports are personal copies. To get an update, import the new version. Developers can also [install from source in Codex](CONTRIBUTING.md#install-from-source).
+**Missing the upload option?** Availability depends on your account and workspace permissions. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). To update a ZIP installation, import the new version.
 
 ## How to play Scoundrel
 
@@ -68,7 +72,7 @@ The weapon’s name stays beside its card. “Max 12” means the sabre can next
 
 ## Animated adventures
 
-The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Each **Watch** link opens the adventure directly in a browser. No ChatGPT account or plugin is needed to watch.
+The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Each **Watch** link opens the adventure directly in a browser. You can watch without an account or plugin.
 
 <!-- gallery:start -->
 The first short hasn’t been released yet.
@@ -78,13 +82,13 @@ The first short hasn’t been released yet.
 
 ## Frequently asked questions
 
+**Which AI platforms are supported?** [OpenAI](#openai) is the only platform with a released plugin. You can install it in ChatGPT or use the Codex CLI.
+
 **Can I use a virtual deck without Python?** The virtual dealer needs a chat environment that can run Python 3 with SQLite and keep its files between turns. If that’s unavailable, you can still deal a physical deck and confirm the table as you go.
 
 **Can I continue in a new chat?** Stay in the same chat for a run. The helper stores the shuffle and game state in temporary files on the system running Python. It makes no network calls. A new session or a cleared environment can lose the save.
 
 **How is the score calculated?** Escape and your remaining HP is your score. Finish on a heart at full health and add its printed value. If you die, your score is the negative sum of all surviving monsters, including those on the table. The monster that dealt the fatal blow counts as defeated.
-
-**Is there a Claude version?** The current release is for OpenAI. The [project layout](CONTRIBUTING.md) leaves room for other AI platforms.
 
 ## Credits
 
