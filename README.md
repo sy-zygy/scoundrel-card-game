@@ -18,6 +18,8 @@
 2. Start a new voice conversation.
 3. Say **“Let’s play Scoundrel. You deal.”**
 
+> For the most immersive experience, we recommend **Rowan** as your dungeon master’s voice.
+
 ### Useful things to say
 
 | Say | What happens |
