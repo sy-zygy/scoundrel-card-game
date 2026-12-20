@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scoundrel-narrator",
+  "version": "0.2.4",
+  "author": {
+    "name": "Sy Zygy"
+  },
+  "description": "Play Scoundrel, a single-player roguelike dungeon crawler, with a physical or virtual deck and an AI narrator who tracks combat, health and scoring. For live narration, we recommend ChatGPT’s voice mode. This independent adaptation is based on the original Scoundrel card game, created by Zach Gage and Kurt Bieg in 2011.",
+  "keywords": [
+    "Scoundrel",
+    "solo card game",
+    "roguelike",
+    "dungeon crawler",
+    "solitaire",
+    "single-player",
+    "standard playing cards",
+    "virtual deck",
+    "AI narrator",
+    "live voice mode",
+    "tabletop game"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scoundrel Dungeon Card Game",
+        "developerName": "Sy Zygy",
+        "shortDescription": "Solo roguelike with a narrator",
+        "longDescription": "Play Scoundrel, a solo roguelike card game that turns a standard deck of playing cards into a dungeon. Deal your own cards or let the narrator shuffle a virtual deck.\n\nWe recommend playing in ChatGPT’s live voice mode, especially with a physical deck. Call out your cards, say “I’ll fight the king bare-handed,” and hear what happens next. You can also play entirely by text.\n\nYou start with 20 health points. Survive all 44 cards to escape. Clubs and spades are monsters, diamonds are weapons, and hearts are healing potions. In each four-card room, choose three cards to face in any order. The fourth follows you into the next room. You can flee before you act, but never twice in a row.\n\nThe king of spades and the three of clubs block your path. Which do you fight first? Use your blade on the king and it can still strike the three. Use it on the three first and you’ll need a new weapon or the nerve to fight the king bare-handed.\n\nYou make every decision. A dry-witted dungeon narrator gives the monsters personalities, tracks your health, weapon and score, and explains the rules when you ask.\n\nThis independent adaptation is based on the original Scoundrel card game, created by Zach Gage and Kurt Bieg in 2011.\n\nVirtual play requires Python with SQLite in the same environment between turns. Saves are temporary.",
+        "category": "Entertainment",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Play Scoundrel with me. You deal and narrate the dungeon.",
+          "Teach me how to play Scoundrel with a standard deck. I’ll deal.",
+          "Start a game of Scoundrel with a virtual deck. Allow ties and keep the narration short."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Let's play Scoundrel. You deal. Keep it short but give the monsters some personality.",
+          "I'll deal Scoundrel. Five of diamonds, jack of spades, jack of clubs, seven of hearts. Take the blade and use it on the spade, then on the club.",
+          "Can I use my blade on two monsters of the same rank in Scoundrel? Don't start a game.",
+          "Let's play Scoundrel with ties. I'll deal. 5♦, J♠, J♣, 7♥. Take the blade, then strike both jacks in order.",
+          "Scoundrel, you deal. Flee the first room. Can I flee again right away?"
+        ]
+      },
+      "publication": {
+        "release_notes": "The room display now shows the equipped weapon’s name beside its card and strike limit."
+      }
+    }
+  }
+}

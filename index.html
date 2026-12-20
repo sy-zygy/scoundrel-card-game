@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoundrel Animated Adventures · Narrated Card Game</title>
+<meta name="description" content="Watch animated adventures from Scoundrel card game sessions, or play the solo dungeon crawler with a ChatGPT narrator and a physical or virtual deck.">
+<meta name="theme-color" content="#0b0c20">
+<link rel="icon" href="plugins/openai/scoundrel-narrator/assets/icon.png">
+<style>
+:root{color-scheme:dark;--sky:#0b0c20;--cream:#fff1ce;--gold:#ffc97a;--mist:#bbbcd4;--line:#34344d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--cream);font:17px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1120px,90%);margin:auto}
+header,footer,.heading,.film,.download{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font: bold 25px Georgia,serif}
+.brand img{border-radius:10px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid white;outline-offset:5px}
+a:hover{color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.film strong{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+p{color:var(--mist)}
+.subtle,footer{color:var(--mist);font-size:14px}
+.hero{position:relative;isolation:isolate;min-height:clamp(370px,40vw,500px);display:grid;align-items:center;padding:58px 0}
+.hero svg{position:absolute;right:0;bottom:0;width:67%;height:auto;z-index:-1}
+.kicker,.watch{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(65px,7.5vw,100px);line-height:.98;letter-spacing:-.05em;margin:16px 0 24px}
+h1 em{color:var(--gold)}
+.intro{max-width:380px;width:44%;text-wrap:pretty}
+.heading{margin:22px 0}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.025em}
+.rule{height:1px;background:var(--line);flex:1}
+.suits{color:var(--gold);letter-spacing:.24em;font-family:Georgia,serif}
+.film,.empty{display:flex;align-items:center;background:#13152e;border:1px solid var(--line);padding:26px 30px;border-radius:12px;gap:20px}
+.empty>span{font:42px Georgia,serif;color:var(--gold)}
+h3,.film strong{font-size:24px;line-height:1.25}
+.empty p,.summary,.download p{margin-top:5px;font-size:16px}
+.film+.film{margin-top:12px}
+.film:hover{border-color:var(--gold)}
+.summary{display:block;color:var(--mist)}
+.film strong,.summary{overflow-wrap:anywhere}
+.watch{flex:none}
+.download{margin:48px 0}
+.button{display:inline-block;padding:14px 22px;background:var(--gold);color:#141223;border-radius:8px;font-size:15px;font-weight:700;text-align:center;flex-shrink:0}
+.button:hover{background:var(--cream);color:#141223}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;flex-wrap:wrap}
+@media(max-width:760px){
+header{padding:16px 0}
+.brand{font-size:21px;gap:8px}
+.brand img{width:36px;height:36px}
+.hero{display:flex;flex-direction:column;align-items:flex-start;padding:40px 0 0}
+.hero svg{position:relative;width:100%;margin-top:-18px;order:1}
+h1{font-size:clamp(50px,13vw,82px);margin:12px 0 18px}
+.intro{width:100%}
+.suits{display:none}
+h2{font-size:28px}
+.film,.empty{padding:20px;gap:12px}
+.empty>span{display:none}
+h3,.film strong{font-size:21px}
+.download,.film{flex-direction:column;align-items:flex-start}
+.download{margin:36px 0}
+.button{width:100%}
+footer{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="plugins/openai/scoundrel-narrator/assets/icon.png" width="44" height="44" alt="">Scoundrel</a>
+<a class="subtle" href="https://github.com/sy-zygy/scoundrel-card-game">View on GitHub ↗</a>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div>
+<div class="kicker">Scoundrel &nbsp; / &nbsp; Card game</div>
+<h1 id="title">Animated<br><em>Adventures</em></h1>
+<p class="intro">A deck of cards. One way out. Watch selected runs through the dungeon unfold as animated shorts.</p>
+</div>
+<svg viewBox="0 0 620 390" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="sky" cx=".61" cy=".51" r=".53"><stop stop-color="#745994"/><stop offset=".46" stop-color="#302859"/><stop offset="1" stop-color="#0b0c20"/></radialGradient>
+<linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fff4d3"/><stop offset="1" stop-color="#ffba74"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0b0c20" stop-opacity="0"/><stop offset="1" stop-color="#0b0c20"/></linearGradient>
+<g id="pine"><path d="M0 0l-7 22h3l-8 14h6l-9 16h30L6 36h6L4 22h3Z"/><path d="M-2 49h4v10h-4Z"/></g>
+<g id="tower"><path d="M-13 0v-86h-4v-6h4L0-136l13 44h4v6h-4V0Z"/><path d="M-9-83h4V0h-4Z" fill="#3e335f"/><path d="M-4-68v-9h3v9ZM4-73v-6h2v6Z" fill="#ffb773"/></g>
+<path id="star" d="M0-5l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H620V390H0Z"/>
+<g fill="#ffdd9b">
+<use href="#star" x="153" y="147"/><use href="#star" x="272" y="69"/><use href="#star" x="495" y="79"/><use href="#star" x="562" y="156"/>
+<path d="M197 83h2v2h-2ZM161 194h2v2h-2ZM226 130h2v2h-2ZM292 119h2v2h-2ZM400 36h2v2h-2ZM461 121h2v2h-2ZM545 112h2v2h-2ZM504 173h2v2h-2ZM214 181h2v2h-2ZM339 55h2v2h-2ZM144 114h2v2h-2ZM319 97h2v2h-2Z"/>
+</g>
+<circle cx="365" cy="160" r="91" fill="#ffd783" opacity=".055"/>
+<circle cx="365" cy="160" r="77" fill="url(#moon)"/>
+<path d="M158 169h113l23-5h36l-39 9H143ZM368 126h40l19-4h84l-48 6H368ZM208 200h128l-28 5h-93Z" fill="#ffcb92" opacity=".48"/>
+<path d="M176 245l56-40 16 2 38-24 17 16 10-4 61 33 65-25 18 4 35-32 13 15 9-2 57 42v83H165Z" fill="#524372"/>
+<path d="M97 280l54-36 39 12 49-29 14 7 31-16 58 30 91-33 34 7 37-18 55 38v74H87Z" fill="#312a52"/>
+<g fill="#191831">
+<use href="#tower" transform="translate(390 225) scale(.86)"/>
+<use href="#tower" transform="translate(456 235) scale(.7)"/>
+<use href="#tower" transform="translate(428 215) scale(1.23)"/>
+<path d="M426 54V28l-25 6 25 6M368 245v-48h9v-12h8v8h9v-8h9v8h10v-32h30v32h15v-10h7v10h8v-10h7v62Z"/>
+<path d="M419 225v-21q8-16 16 0v21ZM402 177v-10h3v10ZM443 207v-9h3v9Z" fill="#ffb052"/>
+<path d="M423 225v-17q4-9 8 0v17Z" fill="#ffefb8"/>
+<path d="M330 257l23-18h11l5-18h111l10 23 75 46v90H349Z"/>
+</g>
+<g fill="#16162f">
+<use href="#pine" transform="translate(122 266) scale(1.2)"/><use href="#pine" x="151" y="273"/><use href="#pine" transform="translate(175 253) scale(1.5)"/><use href="#pine" transform="translate(200 264) scale(1.2)"/>
+<use href="#pine" transform="translate(511 203) scale(1.9)"/><use href="#pine" transform="translate(485 230) scale(1.2)"/><use href="#pine" transform="translate(549 178) scale(2.5)"/>
+</g>
+<path fill="#101127" d="M202 275h178v94h-26v-51a17 24 0 0 0-34 0v51h-16v-51a17 24 0 0 0-34 0v51h-16v-51a17 24 0 0 0-34 0v51h-18Z"/>
+<path fill="#7a526d" d="M202 275h178v3H202ZM357 267h13v-6h10v-6h10v-6h10v-6h10v-6h10v-6h10v3h-7v6h-10v6h-10v6h-10v6h-10v6h-10v6h-16Z"/>
+<path fill="#0b0c20" d="M0 293l96 14 30-11 33 9 59-28 37 4 4 23-14 23 15 62H0ZM341 390l17-117 38 2 15-13 51-26 31 22 47-10 61 24 19 6v112Z"/>
+<g fill="#0b0c20"><use href="#pine" transform="translate(112 172) scale(2.8)"/><use href="#pine" transform="translate(77 216) scale(2)"/><use href="#pine" transform="translate(592 129) scale(3)"/><use href="#pine" transform="translate(527 191) scale(2.1)"/></g>
+<path fill="#141127" d="M258 274l3-12-1-13 4-5 3-8 6-2 4 4v7l-4 3 4 11-1 4 3 12h-5l-5-10-6 10Z"/>
+<path fill="#fa6141" d="M272 246q-13-7-18 3t-23 11q12 10 25 5l9-6Z"/>
+<path d="M235 260q15 0 22-11l11-4-12 11-8 4Z" fill="#ffad67"/>
+<path fill="#ffc676" d="M277 255l12 13-3-1-10-10ZM277 252h3v2h-3Z"/>
+<path fill="url(#fade)" d="M0 293h620v97H0Z"/>
+</svg>
+</section>
+<section id="adventures" aria-labelledby="screening">
+<div class="heading"><h2 id="screening">Screening room</h2><span class="rule"></span><span class="suits" aria-hidden="true">♠ ♥ ♦ ♣</span></div>
+<!-- gallery:start -->
+<div class="empty"><span aria-hidden="true">♠</span><div><h3>No adventures released yet</h3><p>Until the first screening, the dungeon is yours to explore.</p></div></div>
+<!-- gallery:end -->
+</section>
+<section class="download">
+<div><h2>Play Scoundrel</h2><p>Let ChatGPT narrate your run with a physical or virtual deck.</p></div>
+<a class="button" href="https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip">Download plugin ZIP ↓</a>
+</section>
+</main>
+<footer><span>Scoundrel adventures by Sy Zygy</span><a href="https://github.com/sy-zygy/scoundrel-card-game#how-to-install-the-scoundrel-plugin">Installation guide ↗</a></footer>
+</body>
+</html>
