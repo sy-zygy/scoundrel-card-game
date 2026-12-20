@@ -25,9 +25,8 @@ with sync_playwright() as pw:
   image.save(out/(name+'.png'))
  if sys.argv[1:]==['--screenshot']:
   # Export the animation and its HUD without the surrounding player controls.
-  p.locator('#cc').click()
   image=p.evaluate("""()=>{
-    setTime(production.rooms[1].start + 36.4, true);
+    setTime(0, true);
     const still=document.createElement('canvas');
     still.width=1280;
     still.height=720;

@@ -6,7 +6,7 @@
 
 For the same run in 3D with spoken dialogue, see [the Three.js edition](../berserkers-run/).
 
-[![The Scoundrel raises his scimitar as the Wyrm closes in.](screenshot.png)](https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html)
+[![The Scoundrel faces the Minotaur and Boar in the torchlit arena. A Shiv stands in the sand and an Elixir rests in a trough.](screenshot.png)](https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html)
 
 This adventure grew out of a game of [Scoundrel](../../README.md#how-to-play-scoundrel). In the first room, the player took the Shiv, fought the Minotaur and drank the Elixir. That left the Boar on the table. In the film, you can see it slip through the gate after him.
 
@@ -57,7 +57,7 @@ python3 adventures/berserkers-run-pixel-art/tests/full.py
 python3 adventures/berserkers-run-pixel-art/tests/review.py --screenshot
 ```
 
-The checks cover the controls, mobile layouts, opening fight, every animation frame, reverse seeking, card state and sound duration. The last command exports the Room 2 encounter at 1:15.4 as a 1280 × 720 PNG with the in-game display visible. Follow the [publishing guide](../README.md#publish-a-short) to update the screening room.
+The checks cover the controls, mobile layouts, opening fight, every animation frame, reverse seeking, card state and sound duration. The last command exports the opening frame of Room 1 as a 1280 × 720 PNG with all four cards visible. Follow the [publishing guide](../README.md#publish-a-short) to update the screening room.
 
 ## Credits
 
