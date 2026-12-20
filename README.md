@@ -12,8 +12,10 @@
 
 ## Quick Start
 
+### ChatGPT
+
 1. [Install the Scoundrel plugin](#how-to-install-the-scoundrel-plugin).
-2. In ChatGPT, select **Scoundrel Dungeon Card Game** and start **Voice mode**.
+2. Start a new voice conversation.
 3. Say **“Let’s play Scoundrel. You deal.”**
 
 ## How to install the Scoundrel plugin
@@ -24,8 +26,9 @@
 
 1. Download `scoundrel-upload-0.2.4.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
 2. In [ChatGPT on the web](https://chatgpt.com/), open **Plugins → Add ZIP file**, choose the file and complete the installation if prompted.
-3. In a new chat, type **@** or select **+** and choose **Scoundrel Dungeon Card Game** by **Sy Zygy**.
-4. Say or type **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
+3. Start a new chat and say or type **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
+
+If the plugin doesn’t start automatically, type **@** or select **+** and choose **Scoundrel Dungeon Card Game** by **Sy Zygy**.
 
 For your first run, try **“Teach me as we play. You deal.”** With a physical deck, try ChatGPT’s live voice mode so you can call out moves while keeping your hands on the cards.
 
