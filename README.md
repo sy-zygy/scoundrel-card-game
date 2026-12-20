@@ -6,7 +6,7 @@
 
 **Scoundrel** is a solo roguelike card game where a deck of playing cards becomes a dungeon. Deal your own cards or let an AI dungeon master shuffle a virtual deck. You choose what to fight, what to carry and when to flee. The narrator gives each monster a personality and tracks your health, weapon, progress and score.
 
-[Quick Start](#quick-start) · [Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Example Gameplay](#example-gameplay) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Example Gameplay](#example-gameplay) · [Contributing](CONTRIBUTING.md)
 
 > The king of spades draws a finger across the edge of his sword. Somewhere behind him, a rat tries the same thing with a spoon.
 
@@ -17,6 +17,27 @@
 1. [Install the Scoundrel plugin](#how-to-install-the-scoundrel-plugin).
 2. Start a new voice conversation.
 3. Say **“Let’s play Scoundrel. You deal.”**
+
+### Useful things to say
+
+| Say | What happens |
+| --- | --- |
+| “Refresh the room.” | Show the current board again without spending a turn. |
+| “Can I flee?” | Check the rule without fleeing. |
+| “Just the numbers.” | Keep the board and shorten the narration. |
+| “Bring back the story.” | Resume the dungeon master’s narration. |
+
+## Animated adventures
+
+The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Click a screenshot to watch in your browser, download the standalone HTML for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
+
+<!-- gallery:start -->
+<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html"><strong>Watch · The Berserker’s Run</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run">View source</a>
+
+<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html"><strong>Watch · The Berserker’s Run · Pixel Art Edition</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run-pixel-art">View source</a>
+<!-- gallery:end -->
+
+[Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)
 
 ## How to install the Scoundrel plugin
 
@@ -82,15 +103,6 @@ The sabre cuts the king’s damage from 13 to 8. The tonic restores 4 HP. The ra
 
 “Max 12” means the sabre can strike a queen or lower next. The 41 cards left include the four in front of you.
 
-### Useful things to say
-
-| Say | What happens |
-| --- | --- |
-| “Refresh the room.” | Show the current board again without spending a turn. |
-| “Can I flee?” | Check the rule without fleeing. |
-| “Just the numbers.” | Keep the board and shorten the narration. |
-| “Bring back the story.” | Resume the dungeon master’s narration. |
-
 ## Example Gameplay
 
 In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword and no way to flee.
@@ -102,18 +114,6 @@ In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword
 > **Narrator:** Your Greatsword takes the Cyclops across the knees. The stone bench finishes him off. You pivot, sweeping the blade upward, and split the Shade from hem to hood. Both halves dissolve into smoke. “Well,” says the Mad King, “that does simplify the shot.”
 
 **[View Full Gameplay](examples/berserkers-run.md)** · All 20 rooms in the cinematic edition
-
-## Animated adventures
-
-The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Click a screenshot to watch in your browser, download the standalone HTML for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
-
-<!-- gallery:start -->
-<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html"><strong>Watch · The Berserker’s Run</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run">View source</a>
-
-<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html"><strong>Watch · The Berserker’s Run · Pixel Art Edition</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run-pixel-art">View source</a>
-<!-- gallery:end -->
-
-[Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)
 
 ## Frequently asked questions
 
