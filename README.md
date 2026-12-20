@@ -6,7 +6,7 @@
 
 Play **Scoundrel**, a solo roguelike card game, with ChatGPT as your dungeon master. Deal a real deck of playing cards or ask for a virtual one. You make the decisions. The narrator gives each monster a personality and tracks your health, weapon, dungeon progress and score.
 
-**[Download the ChatGPT plugin · v0.2.4](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [How to play](#how-to-play-scoundrel) · [Animated adventures](#animated-adventures) · [Source](plugins/openai/scoundrel-narrator/)
+**[Download the ChatGPT plugin · v0.2.4](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Source](plugins/openai/scoundrel-narrator/)
 
 > The king of spades draws a finger across the edge of his sword. Somewhere behind him, a rat tries the same thing with a spoon.
 
@@ -68,13 +68,13 @@ The weapon’s name stays beside its card. “Max 12” means the sabre can next
 
 ## Animated adventures
 
-Selected games become standalone animated shorts. Each **Watch** link opens the adventure directly in a browser. No ChatGPT account or plugin is needed to watch.
+The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Each **Watch** link opens the adventure directly in a browser. No ChatGPT account or plugin is needed to watch.
 
 <!-- gallery:start -->
 The first short hasn’t been released yet.
 <!-- gallery:end -->
 
-[About the gallery](adventures/README.md)
+[Publish an adventure](adventures/README.md#publish-a-short)
 
 ## Frequently asked questions
 

@@ -1,6 +1,6 @@
 # Scoundrel animated adventures
 
-Each film is a self-contained HTML page based on a game of Scoundrel. The [adventure list](../README.md#animated-adventures) links straight to the browser versions. To watch offline, download an individual HTML file and open it in a browser.
+Each film is a self-contained HTML page based on a game of Scoundrel. The [screening room](https://sy-zygy.github.io/scoundrel-card-game/) links straight to the browser versions. To watch offline, download an individual HTML file and open it in a browser.
 
 ## Publish a short
 
