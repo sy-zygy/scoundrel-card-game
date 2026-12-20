@@ -6,9 +6,15 @@
 
 **Scoundrel** is a solo roguelike card game where a deck of playing cards becomes a dungeon. Deal your own cards or let an AI dungeon master shuffle a virtual deck. You choose what to fight, what to carry and when to flee. The narrator gives each monster a personality and tracks your health, weapon, progress and score.
 
-[Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
 
 > The king of spades draws a finger across the edge of his sword. Somewhere behind him, a rat tries the same thing with a spoon.
+
+## Quick Start
+
+1. [Install the Scoundrel plugin](#how-to-install-the-scoundrel-plugin).
+2. In ChatGPT, select **Scoundrel Dungeon Card Game** and start **Voice mode**.
+3. Say **“Let’s play Scoundrel. You deal.”**
 
 ## How to install the Scoundrel plugin
 
