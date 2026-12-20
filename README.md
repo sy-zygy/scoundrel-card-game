@@ -6,7 +6,7 @@
 
 **Scoundrel** is a solo roguelike card game where a deck of playing cards becomes a dungeon. Deal your own cards or let an AI dungeon master shuffle a virtual deck. You choose what to fight, what to carry and when to flee. The narrator gives each monster a personality and tracks your health, weapon, progress and score.
 
-[Quick Start](#quick-start) · [Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Install a plugin](#how-to-install-the-scoundrel-plugin) · [How to play](#how-to-play-scoundrel) · [Example Gameplay](#example-gameplay) · [Animated adventures](https://sy-zygy.github.io/scoundrel-card-game/) · [Contributing](CONTRIBUTING.md)
 
 > The king of spades draws a finger across the edge of his sword. Somewhere behind him, a rat tries the same thing with a spoon.
 
@@ -54,21 +54,33 @@ Remove jokers, both red aces and all red jacks, queens and kings. Shuffle the re
 
 ### Example turn
 
-**Room 1 · 20/20 HP · Unarmed · 3 plays left**
+**Room 1 · 20/20 HP**  
+🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥  
+🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥  
+**Dungeon** `░░░░░░░░░░` **0%** · 44 cards left  
+Unarmed · Flee yes · Plays left 3
 
 | 2♠ | 5♦ | K♠ | 4♥ |
 | :---: | :---: | :---: | :---: |
 | Rat | Sabre | Mad King | Tonic |
-| Hit 2 | Blade 5 | Hit 13 | Heal 4 |
+| Hit 2 | Blade 5 | Hit 13 | +4 HP |
 
 > “Take the sabre, strike the king with it, then drink the tonic.”
 
-The king deals 8 damage. The tonic restores 4 HP. The rat follows you into room two, still holding the spoon.
+The sabre cuts the king’s damage from 13 to 8. The tonic restores 4 HP. The rat follows you into the next room, still holding the spoon. You deal three more cards.
 
-**16/20 HP · 5♦ Sabre · max 12**<br>
-**Dungeon** `▋░░░░░░░░░` **7% · 41 cards left**
+**Room 2 · 16/20 HP**  
+🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥  
+🟥🟥🟥🟥🟥🟥⬛⬛⬛⬛  
+**Dungeon** `▋░░░░░░░░░` **7%** · 41 cards left  
+5♦ Sabre · max 12 · Flee yes · Plays left 3
 
-The weapon’s name stays beside its card. “Max 12” means the sabre can next strike a queen or lower. The remaining count includes the cards in front of you.
+| 2♠ | 8♣ | 7♥ | 3♦ |
+| :---: | :---: | :---: | :---: |
+| Rat | Gargoyle | Draught | Dirk |
+| Hit 2 | Hit 8 | +7 HP | Blade 3 |
+
+“Max 12” means the sabre can strike a queen or lower next. The 41 cards left include the four in front of you.
 
 ### Useful things to say
 
@@ -78,6 +90,18 @@ The weapon’s name stays beside its card. “Max 12” means the sabre can next
 | “Can I flee?” | Check the rule without fleeing. |
 | “Just the numbers.” | Keep the board and shorten the narration. |
 | “Bring back the story.” | Resume the dungeon master’s narration. |
+
+## Example Gameplay
+
+In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword and no way to flee.
+
+> **Narrator:** Ten of spades: a Cyclops hoists a stone bench over his head. King of clubs: the Mad King, thirteen. He aims a crossbow at your chest. “Hold still. I’m trying to miss the big fellow.” Four of diamonds: a Dagger on the flagstones. Five of spades: a Shade peels off the wall behind you, claws out.
+>
+> **Scoundrel:** *He braces the Greatsword in both hands.* “So be it.” *He charges the Cyclops, strikes, then pivots in the same motion, sweeping his blade upward at the Shade.*
+>
+> **Narrator:** Your Greatsword takes the Cyclops across the knees. The stone bench finishes him off. You pivot, sweeping the blade upward, and split the Shade from hem to hood. Both halves dissolve into smoke. “Well,” says the Mad King, “that does simplify the shot.”
+
+**[View Full Gameplay](examples/berserkers-run.md)** · All 20 rooms in the cinematic edition
 
 ## Animated adventures
 
