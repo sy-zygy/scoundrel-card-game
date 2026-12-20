@@ -1,0 +1,2 @@
+# Keep diffs focused on the editable sources, not the embedded audio and bundled engine.
+/index.html -diff linguist-generated=true

@@ -1,0 +1,41 @@
+hero|Come on, then.
+hero|You're next, bitch.
+witch|Your Majesty.
+hero|What are you waiting for?
+hero|Still a good blade. Damn shame.
+hero|A blade won't do me much good if I'm dead.
+mad|Hold still. I'm trying to miss the big fellow.
+hero|So be it.
+mad|Well, that does simplify the shot.
+mad|Oh, splendid. Another big fellow.
+hero|Not with this.
+goblin|Left!
+mad|His left or ours?
+hero|Half this dungeon I've been praying for something to drink.
+hero|Now you give me the bloody tavern.
+hero|Another time.
+hero|Well, you've served your purpose.
+knight|Where's the Wasp?
+reaver|It's just us.
+hero|No.
+knight|The Wasp would've caught him.
+goblin|Told you it was his left.
+hero|Let's see if this works.
+mad|And here I am, winding this bloody thing.
+hero|Only one of us wears the crown,
+hero|but I'd wager I'm the madder of the two.
+mad|I concede...
+mad|Your Majesty.
+hero|You like a good fight, do you?
+giant|Love it.
+knight|I liked the Wasp better.
+reaver|You took the long way.
+knight|Just us?
+reaver|Just us.
+knight|Why are you laughing?
+hero|Because none of us are leaving this room.
+reaver|Just us.
+hero|Your name suits you. But you know how this ends, don't you?
+hero|Neither of us walks out of here.
+reaver|Aye.
+reaver|I know.

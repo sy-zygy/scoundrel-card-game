@@ -1,0 +1,16 @@
+{
+  "name": "berserkers-run",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/tools/log.mjs && node src/tools/review.mjs && node src/tools/build.mjs",
+    "start": "node src/tools/serve.mjs",
+    "check": "node src/tools/check.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

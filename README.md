@@ -81,7 +81,7 @@ The weapon’s name stays beside its card. “Max 12” means the sabre can next
 The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Click a screenshot to watch in your browser, download the standalone HTML for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
 
 <!-- gallery:start -->
-The first short hasn’t been released yet.
+<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html"><strong>Watch · The Berserker’s Run</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run">View source</a>
 <!-- gallery:end -->
 
 [Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)

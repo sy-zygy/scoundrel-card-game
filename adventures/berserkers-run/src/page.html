@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>The Berserker’s Run</title>
+<meta name="description" content="A lone spectator applauds as the Scoundrel steps onto the sand. The way out is just across the arena. Twenty rooms stand in his way.">
+<meta name="screenshot-alt" content="The Scoundrel raises his scimitar as the Ash King levels a black spear at him on a torchlit staircase.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebe7de;background:#08090b;overflow:hidden;font:14px system-ui}
+main{width:100%;height:100dvh;display:grid;place-items:center;background:#08090b;position:relative;user-select:none}
+canvas{display:block;aspect-ratio:9 / 4;width:min(100vw,225dvh);cursor:pointer;touch-action:manipulation}
+#picture{position:relative;width:min(100vw,225dvh);aspect-ratio:9 / 4;container-type:inline-size}
+#health,#prose{position:absolute;pointer-events:none}
+#health{inset:0;overflow:hidden}
+.bar{position:absolute;transform:translate(-50%,-50%);width:6.8%;height:clamp(5px,.72cqw,13px);padding:1px;background:#1b1112eb;box-shadow:0 0 0 1px #faf0d061,0 1px 4px #000b}
+.bar.gold{width:8.6%;--color:#ffcc71}
+.bar.red{--color:#f55941}
+.bar i,.bar b{position:absolute;inset:1px;transform-origin:left center}
+.bar i{background:#fff0c6}
+.bar b{background:var(--color);box-shadow:inset 0 1px 0 #fff4}
+.bar b:after{content:'';position:absolute;inset:0;background:#fff2d6;box-shadow:0 0 .65cqw #ffb779ee;opacity:var(--flash)}
+.bar.healing b:after{background:#96ffd3;box-shadow:0 0 .7cqw #3dfdc3}
+#prose{bottom:0;width:100%;padding:6% 5% 2.5%;background:linear-gradient(transparent,#070507a6 77%,#0705079e);color:#fff3dc;text-align:center;font:clamp(14px,2.2cqw,48px)/1.21 Georgia,'Times New Roman',serif;text-shadow:0 1px 3px #090405,0 0 .32em #080306;letter-spacing:.008em;text-wrap:balance}
+#prose:empty{display:none}
+nav{position:absolute;bottom:0;left:0;right:0;padding:32px clamp(12px,3vw,64px) max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:clamp(6px,1.25vw,26px);transition:opacity .34s;background:linear-gradient(transparent,#08090b95)}
+main.hide nav{opacity:0}main.hide,main.hide canvas{cursor:none}main.hide nav:has(:focus-visible){opacity:1}
+button{width:36px;height:40px;background:none;display:grid;place-items:center;border:0;color:inherit;cursor:pointer;padding:0;flex-shrink:0}
+button:hover,button:focus-visible{color:#f7bd74}svg{display:block;width:21px;height:21px;fill:currentColor}
+button:focus-visible,input:focus-visible{outline:1px solid #e1ae6e;outline-offset:2px}
+output{font:12px ui-monospace,'SF Mono',Consolas,monospace;letter-spacing:.015em;white-space:nowrap}output span{color:#979797}
+input{min-width:0;flex:1;appearance:none;height:32px;cursor:pointer;background:linear-gradient(to right,#edb570 var(--p,0%),#ffffff47 var(--p,0%)) left center/100% 3px no-repeat;margin:0}
+input::-webkit-slider-thumb{appearance:none;background:#f4d9b4;width:11px;height:11px;border-radius:50%}
+input::-moz-range-thumb{background:#f4d9b4;width:11px;height:11px;border:0;border-radius:50%}
+#captions{position:absolute;bottom:max(9%,calc(50% - 20vw));width:max-content;max-width:88%;padding:.18em .48em;color:white;font:500 clamp(14px,2.14vw,34px)/1.3 system-ui;text-align:center;text-shadow:0 1px 3px #000;background:#08090bbe;pointer-events:none;white-space:normal;text-wrap:balance}
+#story{font:20px Georgia,serif}
+#bars svg{width:23px}
+#cc{font-size:13px;font-weight:700;letter-spacing:.03em}button[aria-pressed=true]{color:#f2b775;text-decoration:underline;text-underline-offset:4px}
+#warning{position:absolute;max-width:34em;padding:1em;text-align:center;line-height:1.7}
+@media(min-aspect-ratio: 19/10){#prose{padding-bottom:max(42px,4.3cqw)}nav{padding:0 12px max(1px,env(safe-area-inset-bottom))}}
+@media(max-height:480px){nav{padding:0 9px}#captions{bottom:13%}}
+@media(max-width:560px){nav{gap:4px}output{font-size:11px}button{width:32px}output span{display:none}}
+@media(max-width:365px){nav{gap:2px;padding-inline:6px}button{width:28px}output{font-size:10px}}
+@media(max-aspect-ratio: 4/3) and (min-height: 450px){
+ #prose{top:100%;bottom:auto;font-size:clamp(17px,2.45cqw,45px);padding:clamp(12px,2.1cqw,34px) 5% 0;background:none}
+ #captions{top:calc(50% + 22.222vw + 12px);bottom:auto;font-size:clamp(16px,2.3vw,34px)}
+}
+</style></head>
+<body><main aria-label="The Berserker’s Run, complete animatic">
+<div id="picture">
+<canvas aria-label="Animated scene in an old arena"></canvas>
+<div id="health" aria-hidden="true"></div>
+<div id="prose"></div>
+</div>
+<div hidden id="warning">This animatic needs WebGL 2. Please enable hardware acceleration in your browser and reload.</div>
+<div id="captions" hidden></div>
+<nav aria-label="Playback">
+<button id="play" aria-label="Play"></button>
+<input id="seek" aria-label="Playback position" type="range" min="0" max="635.509" value="0" step="0.001">
+<output><b style="font-weight:400">0:00.00</b><span> / 10:35</span></output>
+<button id="bars" title="Health bars (H)" aria-label="Health bars" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h22v8H1zM2.5 9.5v5h19v-5zM4 11h10v2H4z" fill-rule="evenodd"/></svg></button>
+<button id="story" title="Story text (T)" aria-label="Story text" aria-pressed="true">Aa</button>
+<button id="cc" aria-label="Captions" aria-pressed="false">CC</button>
+<button id="volume" aria-label="Mute"></button>
+<button id="full" aria-label="Enter fullscreen"></button>
+</nav></main>
+<script>/*SCRIPT*/</script></body></html>
