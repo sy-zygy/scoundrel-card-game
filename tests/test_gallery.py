@@ -109,6 +109,60 @@ class GalleryTests(unittest.TestCase):
         self.assertIn(f"[Night & Day]({gallery.PAGES}{path})", catalog)
         self.assertIn(f"{gallery.REPO}/tree/main/{slug}", catalog)
 
+    def test_newest_release_first_across_gallery_and_indexes(self):
+        older = self.project("arena")
+        newer = self.project("pixel-art")
+        for folder, stamp in [(older, "2026-12-20T17:26:16Z"), (newer, "2026-12-20T17:28:29Z")]:
+            (folder / "gallery.json").write_text(json.dumps({"publishedAt": stamp}))
+        gallery.render(self.root)
+        (older / "index.html").write_text("<title>Edited</title>")
+        gallery.render(self.root)
+        paths = [f"adventures/{name}/index.html" for name in ("pixel-art", "arena")]
+        urls = [gallery.PAGES + path for path in paths]
+        html = self.home.read_text()
+        self.assertEqual(re.findall(r'class="watch" href="([^"]+)"', html), paths)
+        self.assertIn(f'property="og:image" content="{gallery.PAGES}adventures/pixel-art/screenshot.png"', html)
+        items = self.data()["mainEntity"]["itemListElement"]
+        self.assertEqual([x["item"]["url"] for x in items], urls)
+        self.assertEqual(items[0]["item"]["datePublished"], "2026-12-20T17:28:29Z")
+        self.assertEqual(self.urls(), [gallery.PAGES] + urls)
+        catalog = (self.root / "llms.txt").read_text()
+        self.assertLess(catalog.index(urls[0]), catalog.index(urls[1]))
+
+    def test_first_build_records_release_once_and_check_is_read_only(self):
+        info = self.project() / "gallery.json"
+        original = '{"style":"Pixel art","durationSeconds":42,"credit":"Artist"}'
+        info.write_text(original)
+        (self.folder / "legacy.html").write_text("<title>Legacy</title>")
+        legacy = self.folder / "legacy.gallery.json"
+        with self.assertRaisesRegex(SystemExit, "night-run/gallery.json"):
+            gallery.render(self.root, check=True)
+        self.assertEqual(info.read_text(), original)
+        self.assertFalse(legacy.exists())
+        gallery.render(self.root)
+        saved = json.loads(info.read_text())
+        stamp = saved.pop("publishedAt")
+        self.assertEqual(saved, json.loads(original))
+        self.assertEqual(json.loads(legacy.read_text())["publishedAt"], stamp)
+        self.assertEqual(self.data()["mainEntity"]["itemListElement"][0]["item"]["name"], "Legacy")
+        gallery.render(self.root, check=True)
+        # A new release appears above older entries even if its name sorts last.
+        for path in (info, legacy):
+            path.write_text('{"publishedAt":"2001-01-01T00:00:00Z"}')
+        self.project("zebra")
+        gallery.render(self.root)
+        self.assertTrue(self.urls()[1].endswith("zebra/index.html"))
+        self.assertEqual(json.loads(info.read_text())["publishedAt"], "2001-01-01T00:00:00Z")
+
+    def test_bad_publication_time_does_not_write_partial_output(self):
+        unstamped = self.project("a") / "gallery.json"
+        info = self.project("b") / "gallery.json"
+        for invalid in (None, 123, "yesterday", "2026-02-30T12:00:00Z", "2026-1-1T01:00:00Z"):
+            info.write_text(json.dumps({"publishedAt": invalid}))
+            with self.assertRaisesRegex(ValueError, "publishedAt"):
+                gallery.render(self.root)
+            self.assertFalse(unstamped.exists())
+
     def test_legacy_and_projects_ignore_source_and_drafts(self):
         film = self.project()
         for path in [film / "src", film / "assets", self.folder / "draft" / "src"]:

@@ -8,10 +8,10 @@ Watch in a browser or download a self-contained HTML file to play offline. No ac
 
 ## Films
 
-- [The Berserker’s Run](https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html) — 3D animation · 10 min 36 sec · A lone spectator applauds as the Scoundrel steps onto the sand. The way out is just across the arena. Twenty rooms stand in his way.
-  [Source](https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run)
 - [The Berserker’s Run · Pixel Art Edition](https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html) — Pixel art · 16 min 33 sec · The Minotaur bows. A lone spectator stops clapping. The Scoundrel has twenty rooms ahead of him and a shiv at his feet.
   [Source](https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run-pixel-art)
+- [The Berserker’s Run](https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html) — 3D animation · 10 min 36 sec · A lone spectator applauds as the Scoundrel steps onto the sand. The way out is just across the arena. Twenty rooms stand in his way.
+  [Source](https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run)
 
 ## Game and project
 

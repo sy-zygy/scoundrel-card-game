@@ -1,6 +1,7 @@
 """Build the screening room and its search metadata without executing film code."""
 import argparse
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -20,6 +21,7 @@ DESCRIPTION = (
     "Watch animated playthroughs of Scoundrel, the solo dungeon card game. "
     "Explore the 3D and pixel art editions in your browser or download them for free."
 )
+UTC_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 class FilmHead(HTMLParser):
@@ -66,6 +68,7 @@ class Film:
     description: str
     screenshot: str
     alt: str
+    published_at: str
     style: str = ""
     seconds: int = 0
 
@@ -84,20 +87,26 @@ class Film:
         return " · ".join(filter(None, (self.style, " ".join(parts))))
 
 
-def edition_info(page):
-    """Optional editorial details stay separate from the downloadable film."""
-    path = page.parent / "gallery.json"
-    if path.is_symlink():
+def edition_info(path):
+    """Publication details stay separate from the downloadable film."""
+    if path.is_symlink() or (path.exists() and not path.is_file()):
         raise ValueError(f"Expected a regular file at {path}")
     if not path.exists():
-        return "", 0
+        return {}
     info = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(info, dict):
         raise ValueError(f"Expected an object in {path}")
     style, seconds = info.get("style", ""), info.get("durationSeconds", 0)
     if not isinstance(style, str) or type(seconds) is not int or seconds < 0:
         raise ValueError(f"Use text for style and whole seconds for durationSeconds in {path}")
-    return " ".join(style.split()), seconds
+    if "publishedAt" in info:
+        stamp = info["publishedAt"]
+        try:
+            if datetime.strptime(stamp, UTC_FORMAT).strftime(UTC_FORMAT) != stamp:
+                raise ValueError
+        except (TypeError, ValueError):
+            raise ValueError(f"Use YYYY-MM-DDTHH:MM:SSZ for publishedAt in {path}") from None
+    return info
 
 
 def film_head(page):
@@ -113,9 +122,10 @@ def film_head(page):
     return head
 
 
-def films(root):
+def films(root, updates):
     """Only a top-level HTML file or a project's own index.html is a film."""
     seen = set()
+    now = datetime.now(timezone.utc).strftime(UTC_FORMAT)
     for entry in sorted((root / "adventures").iterdir()):
         if entry.is_symlink():
             raise ValueError(f"Use regular files and folders in adventures/: {entry}")
@@ -125,11 +135,13 @@ def films(root):
                 continue
             slug = entry.name
             image = entry / "screenshot.png"
+            details = entry / "gallery.json"
             source = f"{REPO}/tree/main/{entry.relative_to(root).as_posix()}"
         elif entry.suffix.lower() == ".html":
             page = entry
             slug = entry.stem
             image = entry.with_suffix(".png")
+            details = entry.with_suffix(".gallery.json")
             source = f"{REPO}/blob/main/{entry.relative_to(root).as_posix()}"
         else:
             continue
@@ -140,7 +152,13 @@ def films(root):
             raise ValueError(f"Duplicate adventure '{slug}'. Keep one published HTML entry per name.")
         seen.add(slug)
         head = film_head(page)
-        style, seconds = edition_info(page) if entry.is_dir() else ("", 0)
+        info = edition_info(details)
+        # Stage first publication with the indexes so --check never writes files.
+        if "publishedAt" not in info:
+            info["publishedAt"] = now
+            updates[details.relative_to(root).as_posix()] = json.dumps(
+                info, ensure_ascii=False, indent=2) + "\n"
+        style = " ".join(info.get("style", "").split())
         screenshot = ""
         if image.is_symlink() or (image.exists() and not image.is_file()):
             raise ValueError(f"Expected a regular PNG file at {image}")
@@ -153,7 +171,8 @@ def films(root):
             print(f"No screenshot for {slug}. Add {image.relative_to(root)} for a preview.", file=sys.stderr)
         yield Film(slug, page.relative_to(root).as_posix(), source,
                    " ".join(head.title.split()), " ".join(head.description.split()),
-                   screenshot, " ".join(head.alt.split()), style, seconds)
+                   screenshot, " ".join(head.alt.split()), info["publishedAt"],
+                   style, info.get("durationSeconds", 0))
 
 
 def film_card(film):
@@ -187,6 +206,7 @@ def structured_data(catalog):
     for position, film in enumerate(catalog, 1):
         movie = {
             "@type": "Movie", "name": film.title, "url": film.url,
+            "datePublished": film.published_at,
             "genre": "Animation", "isAccessibleForFree": True,
         }
         if film.description:
@@ -283,7 +303,9 @@ def replace_block(page, start, end, value):
 
 
 def gallery(root):
-    catalog = list(films(root))
+    updates = {}
+    # UTC timestamps sort chronologically. Keep discovery order for ties.
+    catalog = sorted(films(root, updates), key=lambda film: film.published_at, reverse=True)
     cards = [film_card(film) for film in catalog]
     if not cards:
         cards.append('<div class="empty"><span aria-hidden="true">♠</span><div>'
@@ -293,7 +315,8 @@ def gallery(root):
     home = (root / "index.html").read_text(encoding="utf-8")
     home = replace_block(home, META_START, META_END, metadata(catalog))
     home = replace_block(home, START, END, "\n".join(cards))
-    return {"index.html": home, "sitemap.xml": sitemap(catalog), "llms.txt": text_catalog(catalog)}
+    return {**updates, "index.html": home, "sitemap.xml": sitemap(catalog),
+            "llms.txt": text_catalog(catalog)}
 
 
 def render(root, check=False):
@@ -303,7 +326,7 @@ def render(root, check=False):
         if not path.exists() or path.read_text(encoding="utf-8") != updated:
             changes[path] = updated
     if check and changes:
-        stale = ", ".join(path.name for path in changes)
+        stale = ", ".join(str(path.relative_to(root)) for path in changes)
         raise SystemExit(f"Outdated {stale}. Run python3 tools/gallery.py")
     for path, updated in changes.items():
         path.write_text(updated, encoding="utf-8")
