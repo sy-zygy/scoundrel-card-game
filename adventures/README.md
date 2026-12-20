@@ -1,6 +1,6 @@
 # Scoundrel animated adventures
 
-Each adventure has one playable page and a folder for its source files. The [screening room](https://sy-zygy.github.io/scoundrel-card-game/) shows a still from the film with **Watch**, **Download HTML** and **View source** links. The [main README](../README.md#animated-adventures) links to playback and source.
+Each adventure has one playable page and a folder for its source files. The [screening room](https://sy-zygy.github.io/scoundrel-card-game/) shows a still from the film with **Watch**, **Download HTML** and **View source** links. The [main README](../README.md#animated-adventures) points readers to the screening room. Individual films are listed there.
 
 ## Organize an adventure
 
@@ -10,6 +10,7 @@ Use a permanent, lowercase name with words separated by hyphens. For a film call
 | --- | --- |
 | `index.html` | The finished, standalone film with its code, art and sound embedded. This file makes the adventure appear in the gallery. |
 | `screenshot.png` | A 16:9 still from the finished film. Follow the [capture steps](#capture-a-screenshot) below. |
+| `gallery.json` | Optional animation style and runtime. These appear on the film card and in the text catalog. |
 | `README.md` | The story behind the run, credits, tools, dependencies and exact steps to rebuild the standalone HTML. |
 | `screenplay.md` | The edited screenplay or shot list, if available. |
 | `src/` | Editable code, scene data and build scripts. |
@@ -25,6 +26,15 @@ Give the finished page a title. A short description and screenshot alt text help
 <meta name="screenshot-alt" content="A knight faces two crowned shadows on a moonlit bridge.">
 ```
 
+To show the style and runtime, save an optional `gallery.json` beside the film. Use the actual running time rounded to the nearest second. Omit any unknown field.
+
+```json
+{
+  "style": "3D animation",
+  "durationSeconds": 636
+}
+```
+
 ## Capture a screenshot
 
 1. From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1`. In a browser, open the adventure at `http://127.0.0.1:8000/adventures/midnight-run/`, substituting your folder name.
@@ -38,14 +48,16 @@ A missing screenshot leaves the film playable with a text-only listing. The gene
 ## Publish a short
 
 1. Open a copy of `index.html` outside its project folder and confirm the film plays offline, including its audio. The downloadable HTML needs to work on its own.
-2. From the repository root, run `python3 tools/gallery.py`. It reads the film metadata and updates the root `README.md` and `index.html` without executing the film. Run `python3 tools/gallery.py --check` to catch stale listings.
+2. From the repository root, run `python3 tools/gallery.py`. It reads film metadata without running the film and rebuilds `index.html`, `sitemap.xml` and `llms.txt`. The main README is maintained separately. Run `python3 tools/gallery.py --check` to catch stale listings.
 3. With the local server running, open the [local screening room](http://127.0.0.1:8000/#adventures). Confirm the screenshot, title and description. Click the picture or **Watch** to play. Try **Download HTML** and open the downloaded file offline.
-4. Commit the reviewed adventure folder, including its screenshot and source, together with the two generated files. Push to `main`, then publish the same commit with `git push origin main:gh-pages`. If the branches have diverged, reconcile them before publishing.
-5. After GitHub Pages deploys, check the [live screening room](https://sy-zygy.github.io/scoundrel-card-game/#adventures). Verify playback from the main README and confirm **View source** opens the project folder on GitHub.
+4. Commit the reviewed adventure folder, including its screenshot and source, together with the three generated files. Push to `main`, then publish the same commit with `git push origin main:gh-pages`. If the branches have diverged, reconcile them before publishing.
+5. After GitHub Pages deploys, check the [live screening room](https://sy-zygy.github.io/scoundrel-card-game/#adventures). Verify **Watch** opens the film, **View source** opens the project folder and the [text catalog](https://sy-zygy.github.io/scoundrel-card-game/llms.txt) lists the new entry.
 
 ## Discovery and updates
 
 GitHub Pages serves the root of `gh-pages`. The root `.nojekyll` file keeps the standalone pages intact. Run the generator and publish both branches after adding a film.
+
+The screening room includes static film cards and matching JSON-LD. The [sitemap](https://sy-zygy.github.io/scoundrel-card-game/sitemap.xml) lists the screening room and playable pages. The text catalog gives readers and agents a lightweight way to find the films, source files and game instructions.
 
 The generator looks only for `adventures/<name>/index.html` and the original `adventures/<name>.html` layout. HTML inside `src/` or `assets/` never creates a second listing. A project folder without a top-level `index.html` stays out of the gallery.
 

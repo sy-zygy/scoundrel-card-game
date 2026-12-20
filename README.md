@@ -31,13 +31,7 @@
 
 ## Animated adventures
 
-The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) collects standalone animated shorts based on selected games. Click a screenshot to watch in your browser, download the standalone HTML for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
-
-<!-- gallery:start -->
-<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html"><strong>Watch · The Berserker’s Run</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run">View source</a>
-
-<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html"><strong>Watch · The Berserker’s Run · Pixel Art Edition</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run-pixel-art">View source</a>
-<!-- gallery:end -->
+Watch animated shorts based on real playthroughs in the [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/). Play them in your browser, download a standalone HTML file for offline viewing or explore the project files on GitHub. No account or plugin is needed to watch.
 
 [Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)
 

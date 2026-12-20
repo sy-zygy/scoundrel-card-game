@@ -3,6 +3,9 @@ from base64 import b64decode
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
+import json
+import re
+import xml.etree.ElementTree as ET
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -25,12 +28,25 @@ class GalleryTests(unittest.TestCase):
         self.folder.mkdir()
         self.readme = self.root / "README.md"
         self.home = self.root / "index.html"
-        for page in self.readme, self.home:
-            page.write_text(f"header\n{gallery.START}\n{gallery.END}\nfooter\n", encoding="utf-8")
+        self.readme.write_text("Permanent screening room link.\n", encoding="utf-8")
+        self.home.write_text(
+            f"header\n{gallery.META_START}\n{gallery.META_END}\n"
+            f"{gallery.START}\n{gallery.END}\nfooter\n", encoding="utf-8")
+
+    def data(self):
+        html = self.home.read_text(encoding="utf-8")
+        raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        return json.loads(raw.group(1))
+
+    def urls(self):
+        tree = ET.parse(self.root / "sitemap.xml")
+        return [el.text for el in tree.findall(".//{*}loc")]
 
     def test_empty_add_watch_remove(self):
         gallery.render(self.root)
-        self.assertNotIn("Watch", self.home.read_text(encoding="utf-8"))
+        self.assertNotIn('class="watch"', self.home.read_text(encoding="utf-8"))
+        self.assertEqual(self.urls(), [gallery.PAGES])
+        self.assertEqual(self.data()["mainEntity"]["numberOfItems"], 0)
         story = self.folder / "night.html"
         story.write_text('<head><title>Night &amp; Day</title>'
                          '<meta name="description" content="&lt;strong&gt;Stars">'
@@ -41,15 +57,17 @@ class GalleryTests(unittest.TestCase):
         gallery.render(self.root, check=True)
         main = self.readme.read_text(encoding="utf-8")
         page = self.home.read_text(encoding="utf-8")
-        self.assertIn(gallery.PAGES + "adventures/night.html", main)
+        self.assertEqual(main, "Permanent screening room link.\n")
+        self.assertIn(gallery.PAGES + "adventures/night.html", self.urls())
         self.assertIn('href="adventures/night.html"', page)
         self.assertIn("Night &amp; Day", page)
         self.assertIn("&lt;strong&gt;Stars", page)
-        self.assertNotIn("Ignore", main)
-        self.assertTrue(main.startswith("header\n") and main.endswith("footer\n"))
+        self.assertNotIn("Ignore", page)
+        self.assertTrue(page.startswith("header\n") and page.endswith("footer\n"))
         story.unlink()
         gallery.render(self.root)
-        self.assertNotIn("night.html", self.readme.read_text(encoding="utf-8"))
+        for name in ("README.md", "index.html", "llms.txt", "sitemap.xml"):
+            self.assertNotIn("night.html", (self.root / name).read_text(encoding="utf-8"))
 
     def test_title_and_filename(self):
         for name in ("bad name.html", "no-title.html"):
@@ -78,15 +96,18 @@ class GalleryTests(unittest.TestCase):
         main = self.readme.read_text(encoding="utf-8")
         slug = "adventures/night-run"
         path = slug + "/index.html"
-        self.assertIn(f'href="{gallery.PAGES}{path}"', main)
+        self.assertEqual(main, "Permanent screening room link.\n")
+        self.assertIn(gallery.PAGES + path, self.urls())
         self.assertIn(f'src="{slug}/screenshot.png"', page)
         self.assertIn('alt="A knight &quot;jumps&quot; over a rat."', page)
         self.assertIn('A leap at dawn.', page)
         self.assertIn(f'class="watch" href="{path}"', page)
         self.assertIn(f'href="{path}" download="night-run.html"', page)
-        for listing in page, main:
-            self.assertIn(f'href="{gallery.REPO}/tree/main/{slug}"', listing)
-            self.assertIn('Night &amp; Day', listing)
+        self.assertIn(f'href="{gallery.REPO}/tree/main/{slug}"', page)
+        self.assertIn('Night &amp; Day', page)
+        catalog = (self.root / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn(f"[Night & Day]({gallery.PAGES}{path})", catalog)
+        self.assertIn(f"{gallery.REPO}/tree/main/{slug}", catalog)
 
     def test_legacy_and_projects_ignore_source_and_drafts(self):
         film = self.project()
@@ -113,6 +134,7 @@ class GalleryTests(unittest.TestCase):
         self.assertIn("screenshot.png", warning.getvalue())
         before = self.home.read_text(encoding="utf-8")
         self.assertNotIn("<img", before)
+        self.assertNotIn("og:image", before)
         self.assertIn('class="watch"', before)
         image.write_bytes(PNG)
         with self.assertRaises(SystemExit):
@@ -140,3 +162,60 @@ class GalleryTests(unittest.TestCase):
         image.symlink_to(self.readme)
         with self.assertRaisesRegex(ValueError, "regular PNG"):
             gallery.render(self.root)
+
+    def test_metadata_matches_list_and_sitemap(self):
+        folder = self.project()
+        info = folder / "gallery.json"
+        info.write_text('{"style":"Pixel art","durationSeconds":153}', encoding="utf-8")
+        (self.folder / "dawn.html").write_text("<title>Dawn</title>", encoding="utf-8")
+        gallery.render(self.root)
+        data = self.data()
+        self.assertEqual(data["@type"], "CollectionPage")
+        self.assertEqual(data["url"], gallery.PAGES)
+        listings = data["mainEntity"]
+        self.assertEqual(listings["numberOfItems"], 2)
+        first, second = listings["itemListElement"]
+        self.assertEqual([first["position"], second["position"]], [1, 2])
+        movie = second["item"]
+        self.assertEqual(movie["name"], "Night & Day")
+        self.assertEqual(movie["duration"], "PT2M33S")
+        self.assertEqual(movie["image"], gallery.PAGES + "adventures/night-run/screenshot.png")
+        self.assertEqual(self.urls(), [gallery.PAGES, first["item"]["url"], movie["url"]])
+        home = self.home.read_text(encoding="utf-8")
+        self.assertIn(f'rel="canonical" href="{gallery.PAGES}"', home)
+        self.assertIn(f'property="og:image" content="{movie["image"]}"', home)
+        self.assertIn("Pixel art · 2 min 33 sec", home)
+        self.assertIn("Pixel art · 2 min 33 sec", (self.root / "llms.txt").read_text())
+        self.assertNotIn("image", first["item"])
+        info.write_text('{"durationSeconds":-1}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "durationSeconds"):
+            gallery.render(self.root)
+
+    def test_script_like_metadata_stays_text(self):
+        page = self.project() / "index.html"
+        page.write_text("<title>&lt;/script&gt;&lt;script&gt;Test&lt;/script&gt;</title>",
+                        encoding="utf-8")
+        gallery.render(self.root)
+        html = self.home.read_text(encoding="utf-8")
+        self.assertEqual(html.count("</script>"), 1)
+        item = self.data()["mainEntity"]["itemListElement"][0]["item"]
+        self.assertEqual(item["name"], "</script><script>Test</script>")
+
+    def test_missing_or_stale_indexes_are_detected_without_writing(self):
+        self.project()
+        self.readme.unlink()
+        gallery.render(self.root)
+        self.assertFalse(self.readme.exists())
+        for name in ("sitemap.xml", "llms.txt"):
+            path = self.root / name
+            path.unlink()
+            with self.assertRaisesRegex(SystemExit, name):
+                gallery.render(self.root, check=True)
+            self.assertFalse(path.exists())
+            gallery.render(self.root)
+            path.write_text("stale", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, name):
+                gallery.render(self.root, check=True)
+            self.assertEqual(path.read_text(), "stale")
+            gallery.render(self.root)
+        self.assertFalse(self.readme.exists())

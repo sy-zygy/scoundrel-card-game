@@ -3,8 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scoundrel Animated Adventures · Narrated Card Game</title>
-<meta name="description" content="Watch animated adventures from Scoundrel card game sessions, or play the solo dungeon crawler with a ChatGPT narrator and a physical or virtual deck.">
+<!-- metadata:start -->
+<title>Scoundrel Dungeon Card Game | Animated Adventures</title>
+<meta name="description" content="Watch animated playthroughs of Scoundrel, the solo dungeon card game. Explore the 3D and pixel art editions in your browser or download them for free.">
+<meta name="author" content="Sy Zygy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sy-zygy.github.io/scoundrel-card-game/">
+<link rel="alternate" type="text/plain" title="Scoundrel text catalog" href="https://sy-zygy.github.io/scoundrel-card-game/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scoundrel Dungeon Card Game">
+<meta property="og:url" content="https://sy-zygy.github.io/scoundrel-card-game/">
+<meta property="og:title" content="Scoundrel Dungeon Card Game | Animated Adventures">
+<meta property="og:description" content="Watch animated playthroughs of Scoundrel, the solo dungeon card game. Explore the 3D and pixel art editions in your browser or download them for free.">
+<meta name="twitter:title" content="Scoundrel Dungeon Card Game | Animated Adventures">
+<meta name="twitter:description" content="Watch animated playthroughs of Scoundrel, the solo dungeon card game. Explore the 3D and pixel art editions in your browser or download them for free.">
+<meta property="og:image" content="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/screenshot.png">
+<meta property="og:image:alt" content="The Scoundrel raises his scimitar as the Ash King levels a black spear at him on a torchlit staircase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/screenshot.png">
+<meta name="twitter:image:alt" content="The Scoundrel raises his scimitar as the Ash King levels a black spear at him on a torchlit staircase.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://sy-zygy.github.io/scoundrel-card-game/",
+  "name": "Scoundrel Dungeon Card Game | Animated Adventures",
+  "description": "Watch animated playthroughs of Scoundrel, the solo dungeon card game. Explore the 3D and pixel art editions in your browser or download them for free.",
+  "author": {
+    "@type": "Person",
+    "name": "Sy Zygy"
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Scoundrel animated adventures",
+    "numberOfItems": 2,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Movie",
+          "name": "The Berserker’s Run",
+          "url": "https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html",
+          "genre": "Animation",
+          "isAccessibleForFree": true,
+          "description": "A lone spectator applauds as the Scoundrel steps onto the sand. The way out is just across the arena. Twenty rooms stand in his way.",
+          "image": "https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/screenshot.png",
+          "duration": "PT10M36S"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Movie",
+          "name": "The Berserker’s Run · Pixel Art Edition",
+          "url": "https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html",
+          "genre": "Animation",
+          "isAccessibleForFree": true,
+          "description": "The Minotaur bows. A lone spectator stops clapping. The Scoundrel has twenty rooms ahead of him and a shiv at his feet.",
+          "image": "https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/screenshot.png",
+          "duration": "PT16M33S"
+        }
+      }
+    ]
+  }
+}
+</script>
+<!-- metadata:end -->
 <meta name="theme-color" content="#0b0c20">
 <link rel="icon" href="plugins/openai/scoundrel-narrator/assets/icon.png">
 <style>
@@ -25,7 +93,7 @@ p{color:var(--mist)}
 .subtle,footer{color:var(--mist);font-size:14px}
 .hero{position:relative;isolation:isolate;min-height:clamp(370px,40vw,500px);display:grid;align-items:center;padding:58px 0}
 .hero svg{position:absolute;right:0;bottom:0;width:67%;height:auto;z-index:-1}
-.kicker{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+.kicker{font:600 14px/1.3 ui-monospace,monospace;letter-spacing:.08em;color:var(--gold)}
 h1{font-size:clamp(65px,7.5vw,100px);line-height:.98;letter-spacing:-.05em;margin:16px 0 24px}
 h1 em{color:var(--gold)}
 .intro{max-width:380px;width:44%;text-wrap:pretty}
@@ -43,6 +111,11 @@ h3{font-size:24px;line-height:1.25}
 .film:hover,.film:focus-within{border-color:var(--gold)}
 .still{flex:none;width:36%;aspect-ratio:16/9;object-fit:contain;border-radius:7px;background:#080917}
 .details{min-width:0;padding:8px;overflow-wrap:anywhere}
+.edition{margin:5px 0 8px;color:var(--gold);font-size:14px;font-weight:600}
+.context{max-width:72ch;margin:24px 0 0}
+.context+.context{margin-top:8px}
+.context a,.download p a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+.context a:hover,.download p a:hover{color:var(--gold)}
 .film h3{font-size:clamp(24px,2.5vw,32px)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:16px;font-size:15px}
 .actions a{display:inline-flex;align-items:center;gap:9px;min-height:44px}
@@ -87,9 +160,9 @@ footer{gap:8px}
 <main>
 <section class="hero" aria-labelledby="title">
 <div>
-<div class="kicker">Scoundrel &nbsp; / &nbsp; Card game</div>
-<h1 id="title">Animated<br><em>Adventures</em></h1>
-<p class="intro">A deck of cards. One way out. Watch selected runs through the dungeon unfold as animated shorts.</p>
+<div class="kicker">Scoundrel Dungeon Card Game</div>
+<h1 id="title">Animated<br> <em>Adventures</em></h1>
+<p class="intro">A deck of cards. One way out. Watch real games of Scoundrel, the solo roguelike card game, unfold as animated shorts.</p>
 </div>
 <svg viewBox="0 0 620 390" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -141,6 +214,7 @@ footer{gap:8px}
   <img class="still" src="adventures/berserkers-run/screenshot.png" alt="The Scoundrel raises his scimitar as the Ash King levels a black spear at him on a torchlit staircase." loading="lazy" decoding="async">
   <div class="details">
     <h3>The Berserker’s Run</h3>
+    <p class="edition">3D animation · 10 min 36 sec</p>
     <p class="summary">A lone spectator applauds as the Scoundrel steps onto the sand. The way out is just across the arena. Twenty rooms stand in his way.</p>
     <div class="actions">
       <a class="watch" href="adventures/berserkers-run/index.html" aria-label="Watch The Berserker’s Run"><span aria-hidden="true">▶</span> Watch</a>
@@ -153,6 +227,7 @@ footer{gap:8px}
   <img class="still" src="adventures/berserkers-run-pixel-art/screenshot.png" alt="The Scoundrel faces the Minotaur and Boar in the torchlit arena. A Shiv stands in the sand and an Elixir rests in a trough." loading="lazy" decoding="async">
   <div class="details">
     <h3>The Berserker’s Run · Pixel Art Edition</h3>
+    <p class="edition">Pixel art · 16 min 33 sec</p>
     <p class="summary">The Minotaur bows. A lone spectator stops clapping. The Scoundrel has twenty rooms ahead of him and a shiv at his feet.</p>
     <div class="actions">
       <a class="watch" href="adventures/berserkers-run-pixel-art/index.html" aria-label="Watch The Berserker’s Run · Pixel Art Edition"><span aria-hidden="true">▶</span> Watch</a>
@@ -162,12 +237,16 @@ footer{gap:8px}
   </div>
 </article>
 <!-- gallery:end -->
+<p class="context">Both editions of <em>The Berserker’s Run</em> follow the same game through 20 rooms. <a href="https://github.com/sy-zygy/scoundrel-card-game/blob/main/examples/berserkers-run.md">Read the full playthrough</a> to see how the cards shaped each scene.</p>
+<p class="context">Watch free without an account or plugin. Choose <strong>Download HTML</strong> to save the film and its audio for offline viewing.</p>
 </section>
 <section class="download">
-<div><h2>Play Scoundrel</h2><p>Let ChatGPT narrate your run with a physical or virtual deck.</p></div>
+<div><h2>Play Scoundrel</h2>
+<p>Turn a physical or virtual deck into a dungeon with ChatGPT as your narrator. <a href="https://github.com/sy-zygy/scoundrel-card-game#how-to-play-scoundrel">Learn the rules</a></p></div>
 <a class="button" href="https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip">Download plugin ZIP ↓</a>
 </section>
 </main>
-<footer><span>Scoundrel adventures by Sy Zygy</span><a href="https://github.com/sy-zygy/scoundrel-card-game#how-to-install-the-scoundrel-plugin">Installation guide ↗</a></footer>
+<footer><span>Scoundrel adventures by Sy Zygy</span>
+<nav aria-label="More resources"><a href="llms.txt">Text catalog</a> · <a href="sitemap.xml">Sitemap</a> · <a href="https://github.com/sy-zygy/scoundrel-card-game#how-to-install-the-scoundrel-plugin">Installation guide ↗</a></nav></footer>
 </body>
 </html>
