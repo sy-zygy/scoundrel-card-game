@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080911">
+<title>The Berserker’s Run · Pixel Art Edition</title>
+<meta name="description" content="The Minotaur bows. A lone spectator stops clapping. The Scoundrel has twenty rooms ahead of him and a shiv at his feet.">
+<meta name="screenshot-alt" content="A flash lights the Scoundrel’s curved blade as he faces the open jaws of a red Wyrm.">
+<link rel="icon" href="data:,">
+<style>
+/* CINZEL_LICENSE */
+@font-face{font-family:Cinzel;font-weight:600;src:url(data:font/woff2;base64,FONT_DATA) format('woff2')}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f2c078;--cream:#f6eddf;--soft:#a6a8bd;--screen:1152px;--track:#38394b;--accent:#f2bc71}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#181b32 0%,#0c0e1c 54%,#06070f 90%);min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--cream);user-select:none}
+main{width:var(--screen);max-width:100vw;position:relative;outline:none;container-type:inline-size}
+header{display:flex;align-items:center;gap:10px;height:52px;padding:0 0 10px}
+header svg{width:32px;height:36px;filter:drop-shadow(0 2px 6px #000)}
+h1{margin:0;display:flex;align-items:center;font:600 23px/1 Cinzel,Georgia,serif;text-transform:uppercase;color:#ffdfa3;letter-spacing:.085em;text-shadow:0 1px 4px #0b080e}
+.ornament{display:inline-block;position:relative;margin:0 19px;width:6px;height:6px;background:#c99059;transform:rotate(45deg);box-shadow:0 0 9px #fbb35033}
+.subtitle{font:normal 20px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#eee7db;text-transform:none;white-space:nowrap}
+.chapter{margin-left:auto;display:flex;align-items:center;gap:15px;color:#d6d7e2;font-size:15px;letter-spacing:.018em}
+.chapter b{color:#e8b575;font:600 11px/1 system-ui;letter-spacing:.18em}
+.chapter i{width:1px;height:15px;background:#555264}
+#stage{position:relative;line-height:0;background:#050610;box-shadow:0 0 0 1px #454256,0 12px 48px #0006;cursor:pointer;touch-action:manipulation}
+canvas{width:100%;height:auto;display:block;aspect-ratio:16/9;image-rendering:pixelated}
+.corner{width:17px;height:17px;position:absolute;border:solid #d9ab70;border-width:2px 0 0 2px;filter:drop-shadow(0 0 3px #13080b);pointer-events:none}
+.corner:after{content:'';position:absolute;width:4px;height:4px;background:#ffe1a9;top:-2px;left:-2px}
+.lt{top:-1px;left:-1px}.rt{top:-1px;right:-1px;transform:rotate(90deg)}.lb{bottom:-1px;left:-1px;transform:rotate(-90deg)}.rb{bottom:-1px;right:-1px;transform:rotate(180deg)}
+#controls{padding-top:6px;height:52px;position:relative;transition:opacity .15s;touch-action:manipulation}
+#rail{flex:1;min-width:0;margin:0 7px 0 12px;height:32px;position:relative;display:flex;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;background:none;outline:none;cursor:pointer;touch-action:none;--amount:0%;--size:12px;--color:var(--accent)}
+input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--color) var(--amount),var(--track) var(--amount));height:4px;border-radius:4px}
+input::-moz-range-track{background:linear-gradient(to right,var(--color) var(--amount),var(--track) var(--amount));height:4px;border-radius:4px}
+input::-webkit-slider-thumb{appearance:none;width:var(--size);height:var(--size);border:0;background:var(--color);margin-top:calc(2px - var(--size)/2);box-shadow:0 0 0 1px #231b1e77,0 0 7px #ffbb5530;border-radius:50%;transition:transform .1s}
+input::-moz-range-thumb{width:var(--size);height:var(--size);border:0;background:var(--color);border-radius:50%}
+input:hover::-webkit-slider-thumb{transform:scale(1.2)}
+#seekTip{position:absolute;bottom:30px;background:#121322eb;border:1px solid #484754;border-radius:5px;padding:7px 11px;color:white;font-size:13px;font-variant-numeric:tabular-nums;transform:translateX(-50%);pointer-events:none;white-space:nowrap;z-index:3}
+#keys{display:flex;align-items:center;gap:8px}
+button{display:grid;place-items:center;width:40px;height:40px;cursor:pointer;border:none;color:#ebeaf1;background:none;padding:0;outline:none;font:inherit;transition:color .14s,background .16s;border-radius:6px;flex-shrink:0;position:relative}
+button:hover,button:focus-visible{background:#ffffff0c;color:#ffda9b}
+button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#previousRoom{margin-left:-7px}
+.skip{width:32px;color:#d9d8e5}
+.skip svg{width:18px;height:18px;stroke:none;fill:currentColor}
+.skip:disabled{opacity:.38;cursor:default;background:none}
+#bookmarks{position:absolute;inset:0 6px;pointer-events:none}
+.roomMark{position:absolute;top:calc(50% - 19px);transform:translateX(-50%);width:min(var(--gap),18px);height:16px;pointer-events:auto;color:#b19977}
+.roomMark:after{content:'';position:absolute;bottom:3px;width:5px;height:5px;transform:rotate(45deg);background:currentColor;box-shadow:0 0 0 1px #07071288}
+.roomMark[aria-current]{color:var(--accent)}
+.roomMark:hover,.roomMark:focus-visible{background:none;color:#fff0ca}
+.roomMark:is(:hover,:focus-visible,[aria-current]):after{width:7px;height:7px;box-shadow:0 0 6px #ffb85588}
+#play svg{width:26px;height:26px;fill:currentColor;stroke:none}
+#vol{width:64px;--size:10px;--color:#e7e7ee;margin-left:-8px}
+#sound{display:flex;align-items:center;gap:8px}
+.time{display:flex;align-items:center;gap:9px;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;margin-left:10px;color:#ededf7}
+.time .slash{color:#666981;font-size:12px}
+#total{color:#aaaec1}
+#cc[aria-pressed=true]{color:var(--accent)}
+#cc[aria-pressed=true]:after{content:'';width:18px;height:2px;background:currentColor;position:absolute;bottom:4px;border-radius:2px}
+#cc svg{width:24px;height:24px;stroke-width:1.8}
+#speed{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;width:45px}
+#full{margin-right:-8px}
+#full svg{width:24px;height:24px;stroke-width:2.2;stroke-linecap:butt}
+#rates{position:absolute;right:32px;bottom:47px;border:1px solid #474555;background:#111322fa;border-radius:9px;padding:5px;box-shadow:0 8px 24px #0008;z-index:4}
+#rates button{width:103px;font-size:14px;text-align:left;height:33px;display:flex;justify-content:center}
+#rates button[aria-pressed=true]{color:var(--gold);background:#ffffff0b}
+[hidden]{display:none!important}
+#notice{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);background:#070812ea;font-size:14px;line-height:1.4;border-radius:6px;padding:12px;pointer-events:none}
+.a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main.cinema,main:fullscreen{display:grid;place-items:center;background:#04040a;width:100%;height:100%;position:fixed;inset:0;z-index:1}
+main.cinema header,main.cinema .corner{display:none}
+main.cinema #stage{width:var(--screen);box-shadow:none}
+.cinema #controls{position:absolute;bottom:0;left:0;right:0;padding:8px max(2vw,14px) env(safe-area-inset-bottom);height:calc(54px + env(safe-area-inset-bottom));background:linear-gradient(#03041100,#050610cf 34%,#050610ee);z-index:2}
+.cinema.quiet #controls{opacity:0;pointer-events:none}
+.cinema.quiet #stage{cursor:none}
+@container (max-width:870px){
+ header{height:54px;gap:10px;padding-bottom:12px}h1{font-size:22px}.subtitle{font-size:19px}
+ .ornament{margin:0 15px}.chapter{font-size:13px;gap:10px}.chapter b{font-size:10px}header svg{height:37px;width:31px}
+ #controls{height:48px;padding-top:4px}#keys{gap:4px}
+}
+@container (max-width:675px){
+ header{height:59px;padding:0 1px 10px;gap:6px}header svg{width:27px;height:37px}
+ h1{flex-direction:column;align-items:flex-start;gap:4px;font-size:17px}.subtitle{font-size:14px}.ornament{display:none}
+ .chapter{flex-direction:column;align-items:flex-end;gap:5px;font-size:12px}.chapter b{font-size:9px}.chapter i{display:none}
+ #controls{height:46px;padding:3px 4px 0}#keys{gap:1px}#previousRoom{margin-left:-9px}#full{margin-right:-9px}
+ #vol{display:none}#rail{height:30px;margin:0 6px}#seek{width:100%;min-width:0}button{width:37px}.time{font-size:12px;gap:6px;margin-left:4px}
+ #speed{font-size:13px;width:39px}button svg,#full svg,#cc svg{width:20px;height:20px}
+ .corner{width:10px;height:10px}
+}
+@container (max-width:510px){
+ #total,.slash{display:none}
+ .time{margin:0 3px 0 0}#keys{gap:0}
+}
+@media (min-width:920px) and (min-height:591px) and (max-height:790px){
+ header{height:46px;padding-bottom:6px}header svg{height:36px;width:32px}h1{font-size:23px}.subtitle{font-size:20px}
+ #controls{height:46px;padding-top:5px}button{height:36px}
+}
+@media (max-height:590px) and (orientation:landscape){
+ main:not(.cinema) header{display:none}#controls{height:40px;padding-top:2px}button{height:36px}
+ .cinema #controls{height:42px;padding-top:2px}
+ #speed{font-size:13px}#rates{bottom:37px}
+}
+.chapter{position:relative;cursor:pointer;min-width:0;padding-right:18px}
+.chapter:after{content:'';position:absolute;right:2px;top:calc(50% - 5px);width:6px;height:6px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.chapter:focus-within{outline:1px solid var(--gold);outline-offset:5px}
+.chapter span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}
+.chapter b{white-space:nowrap}
+#rooms{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:15px}
+@container (max-width:830px){.chapter span{max-width:23cqw}}
+@container (max-width:460px){.chapter{gap:6px}.chapter span{max-width:29cqw}#keys{gap:1px}.time{gap:3px;margin-left:1px;font-size:11px}#rail{margin:0 3px}}
+@container (max-width:780px){
+ #vol{display:none}
+ .roomMark:after{width:4px;height:4px}
+ .roomMark[aria-current]:after{width:6px;height:6px}
+}
+@container (max-width:575px){
+ #controls,.cinema #controls{height:calc(65px + env(safe-area-inset-bottom));padding-top:4px}
+ #keys{flex-wrap:wrap;gap:0;justify-content:space-between}
+ #rail{order:-1;flex:0 0 100%;height:24px;margin:0}
+ #seekTip{bottom:34px}
+ .roomMark{top:-3px;height:12px}
+ #keys button:not(.roomMark){height:35px}
+}
+@container (max-width:360px){
+ #keys>button,#mute{width:31px}
+ .time{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main id="player" aria-label="Scoundrel, The Berserker’s Run" tabindex="-1">
+<header>
+<svg viewBox="0 0 33 39" shape-rendering="crispEdges" aria-hidden="true">
+ <path fill="#b46a37" d="M14 19h5v14h-5zM12 33h9v4h-9z"/>
+ <path fill="#ffe0a2" d="M16 1h1v2h2v3h2v14h-9V6h2V3h2z"/>
+ <path fill="#f7bd69" d="M17 4h1v3h2v13h-3zM13 7h1v12h-1z"/>
+ <path fill="#ad6544" d="M16 8h1v12h-1z"/>
+ <path fill="#f3b357" d="M4 17h3v2h4v1h11v-1h4v-2h3v5h-5v2H9v-2H4zM15 26h3v2h-3zM15 30h3v2h-3zM14 34h5v4h-5z"/>
+ <path fill="#ffebac" d="M4 17h3v2H4zM26 17h3v2h-3zM11 20h11v2H11zM15 34h3v2h-3z"/>
+ <path fill="#79323a" d="M14 19h5v6h-5z"/><path fill="#ff6145" d="M15 20h3v3h-3z"/><path fill="#ffeec2" d="M15 20h1v1h-1z"/>
+ <path fill="#fbd68a" d="M4 8h1v5H4zM2 10h5v1H2zM28 5h1v5h-1zM26 7h5v1h-5zM7 27h2v2H7zM24 28h2v2h-2z"/>
+</svg>
+<h1>Scoundrel<span aria-hidden="true" class="ornament"></span><span class="subtitle">The Berserker’s Run</span></h1>
+<div class="chapter"><b>ROOM 01</b><i></i><span>The Old Arena</span><select id="rooms" aria-label="Jump to room"></select></div>
+</header>
+<div id="stage">
+<canvas id="film" width="384" height="216" role="img" aria-label="A red-hooded Scoundrel faces the Minotaur and Boar in the old arena, with a Shiv in the sand and an Elixir in a trough."></canvas>
+<i class="corner lt"></i><i class="corner rt"></i><i class="corner lb"></i><i class="corner rb"></i>
+<div id="notice" role="status" hidden></div>
+</div>
+<div id="controls" role="group" aria-label="Playback">
+ <div id="keys">
+  <button id="previousRoom" class="skip" aria-label="Previous room" title="Previous room ([)" aria-keyshortcuts="["><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
+  <button id="play" aria-keyshortcuts="Space K" aria-label="Play" title="Play (Space)"></button>
+  <button id="nextRoom" class="skip" aria-label="Next room" title="Next room (])" aria-keyshortcuts="]"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4v16l12-8z"/></svg></button>
+  <div id="sound"><button id="mute" aria-keyshortcuts="M" aria-label="Mute" title="Mute (M)"></button><input id="vol" type="range" min="0" max="1" step=".01" value=".85" aria-label="Volume"></div>
+  <div class="time"><span id="now">0:00</span><span class="slash">/</span><span id="total">16:33</span></div>
+  <div id="rail"><input type="range" id="seek" min="0" max="993.2" step=".01" value="0" aria-label="Seek"><div id="bookmarks" role="group" aria-label="Room bookmarks"></div><output id="seekTip" hidden></output></div>
+  <button id="cc" title="Captions (C)" aria-label="Captions" aria-keyshortcuts="C" aria-pressed="true">
+   <svg viewBox="0 0 24 24"><rect x="1.7" y="4" width="20.6" height="16" rx="2.5"/><path d="M10 9.6a2.55 2.55 0 0 0-4.25 1.9v1a2.55 2.55 0 0 0 4.25 1.9M18.3 9.6a2.55 2.55 0 0 0-4.25 1.9v1a2.55 2.55 0 0 0 4.25 1.9"/></svg>
+  </button>
+  <button id="speed" aria-label="Playback speed" title="Playback speed" aria-controls="rates" aria-expanded="false">1×</button>
+  <div id="rates" hidden role="group" aria-label="Playback speeds"></div>
+  <button id="full" aria-keyshortcuts="F" title="Fullscreen (F)" aria-label="Fullscreen"></button>
+ </div>
+</div>
+<div id="transcript" aria-live="polite" class="a11y"></div>
+</main>
+<script>
+'use strict';
+/* JS_DATA */
+</script>
+</body></html>

@@ -85,6 +85,8 @@ The [Scoundrel screening room](https://sy-zygy.github.io/scoundrel-card-game/) c
 
 <!-- gallery:start -->
 <a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run/index.html"><strong>Watch · The Berserker’s Run</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run">View source</a>
+
+<a href="https://sy-zygy.github.io/scoundrel-card-game/adventures/berserkers-run-pixel-art/index.html"><strong>Watch · The Berserker’s Run · Pixel Art Edition</strong></a> · <a href="https://github.com/sy-zygy/scoundrel-card-game/tree/main/adventures/berserkers-run-pixel-art">View source</a>
 <!-- gallery:end -->
 
 [Organize project files](adventures/README.md#organize-an-adventure) · [Capture a screenshot](adventures/README.md#capture-a-screenshot) · [Publish an adventure](adventures/README.md#publish-a-short)
