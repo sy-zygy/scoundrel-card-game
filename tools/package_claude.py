@@ -10,7 +10,7 @@ PLUGIN = ROOT / "plugins" / "anthropic" / NAME
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 MANIFEST = ".claude-plugin/plugin.json"
 SKILL = "skills/play"
-FILES = (MANIFEST, "README.md", f"{SKILL}/SKILL.md", f"{SKILL}/scripts/table.py", "assets/icon.png")
+FILES = (MANIFEST, "README.md", "LICENSE", f"{SKILL}/SKILL.md", f"{SKILL}/scripts/table.py", "assets/icon.png")
 
 
 def check(ok, message):
@@ -19,11 +19,12 @@ def check(ok, message):
 
 
 def validate(files):
-    check(set(files) == set(FILES), "Expected one manifest, one README, one skill and one icon")
+    check(set(files) == set(FILES), "Expected one manifest, README, license, skill and icon")
     manifest = loads(files[MANIFEST])
     check(manifest["name"] == NAME, "Plugin name mismatch")
     check(re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", manifest["version"]),
           "Expected a numeric major.minor.patch version")
+    check(manifest["license"] == "MIT" and files["LICENSE"] == (ROOT / "LICENSE").read_bytes(), "License mismatch")
     check(manifest["icon"] == "./assets/icon.png", "Missing icon")
     check(len(files["README.md"].decode().split()) >= 40, "The README is the listing text. Expand it.")
     head = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", files[f"{SKILL}/SKILL.md"].decode())

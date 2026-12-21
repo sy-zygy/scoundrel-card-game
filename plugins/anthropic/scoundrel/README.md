@@ -14,4 +14,4 @@ The plugin contains one skill and one Python script, `table.py`, which shuffles 
 
 ## Credits
 
-Sy Zygy created this independent adaptation. Zach Gage and Kurt Bieg designed the original Scoundrel card game in 2011. [Read the designers’ rules (PDF)](https://www.stfj.net/art/2011/Scoundrel.pdf).
+Sy Zygy created this independent adaptation. Zach Gage and Kurt Bieg designed the original Scoundrel card game in 2011. [Read the designers’ rules (PDF)](https://www.stfj.net/art/2011/Scoundrel.pdf). Released under the MIT License.

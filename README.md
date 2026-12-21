@@ -150,3 +150,7 @@ In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword
 ## Credits
 
 **Sy Zygy** created this independent adaptation. **Zach Gage and Kurt Bieg** designed the original Scoundrel card game in 2011. [Read the designers’ rules (PDF)](https://www.stfj.net/art/2011/Scoundrel.pdf).
+
+## License
+
+The plugins, game engine, tools and documentation are available under the [MIT License](LICENSE). The license doesn’t cover the animated films in [`adventures/`](adventures/), including their artwork, audio and scripts.

@@ -9,6 +9,7 @@
   },
   "homepage": "https://sy-zygy.github.io/scoundrel-card-game/",
   "repository": "https://github.com/sy-zygy/scoundrel-card-game",
+  "license": "MIT",
   "keywords": [
     "scoundrel",
     "solo-card-game",
