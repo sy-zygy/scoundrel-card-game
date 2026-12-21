@@ -349,6 +349,12 @@ class TableTests(unittest.TestCase):
         self.assertEqual(len(set(first["cards"])), 4)
         self.assertNotEqual(first["token"], self.t["token"])
 
+    def test_board_prints_on_a_windows_code_page(self):
+        p = subprocess.run([sys.executable, str(SKILL / "scripts/table.py"), "new", "virtual"],
+                           cwd=self.work, capture_output=True, check=True,
+                           env=dict(os.environ, TMPDIR=self.work, PYTHONIOENCODING="cp1252"))
+        self.assertIn("🟥", json.loads(p.stdout.decode("utf-8"))["board"])
+
     def test_winning_physical_and_virtual_runs(self):
         ranks = "A K Q J 10 9 8 7 6 5 4 3 2".split()
         # Leave the fourth opening card face up until the very end.

@@ -45,9 +45,9 @@ Watch animated shorts based on real playthroughs in the [Scoundrel screening roo
 
 ### OpenAI
 
-**[Download the ChatGPT plugin · v0.2.4 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [Install in Codex](plugins/openai/README.md#install-from-source) · [Source code](plugins/openai/scoundrel-narrator/)
+**[Download the ChatGPT plugin · v0.2.5 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.5.zip)** · [Install in Codex](plugins/openai/README.md#install-from-source) · [Source code](plugins/openai/scoundrel-narrator/)
 
-1. Download `scoundrel-upload-0.2.4.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
+1. Download `scoundrel-upload-0.2.5.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
 2. In [ChatGPT on the web](https://chatgpt.com/), open **Plugins → Add ZIP file**, choose the file and complete the installation if prompted.
 3. Start a new chat and say or type **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
 

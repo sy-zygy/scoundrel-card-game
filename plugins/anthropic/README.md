@@ -36,7 +36,7 @@ claude plugin validate . --strict
 python3 tools/package_claude.py
 ```
 
-The engine and the “Referee the cards” rules are copied from the [OpenAI package](../openai/scoundrel-narrator/) so that each ZIP is self-contained. The tests fail if the two copies drift apart. Only the script’s entry point differs, where this package prints UTF-8 so that suits display on Windows.
+The engine and the “Referee the cards” rules are copied from the [OpenAI package](../openai/scoundrel-narrator/) so that each ZIP is self-contained. The tests fail if the two copies drift apart.
 
 Check changes to the narrator against the [playtest guide](../../tests/PLAYTEST.md). For a new release, update the version in the [manifest](scoundrel/.claude-plugin/plugin.json), run the checks, copy the versioned ZIP into `downloads/` and update the download link in the [main README](../../README.md#anthropic). Marketplace installs update only when the version changes. Keep old versioned links stable.
 

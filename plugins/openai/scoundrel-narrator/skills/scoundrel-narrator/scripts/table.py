@@ -330,6 +330,8 @@ def run(token, command, *args):
 
 
 if __name__ == "__main__":
+    # Windows pipes default to a legacy code page that cannot print suits or squares.
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         require(len(sys.argv) >= 3, "Expected new MODE or TOKEN COMMAND.")
         print(json.dumps(run(*sys.argv[1:]), ensure_ascii=False))
