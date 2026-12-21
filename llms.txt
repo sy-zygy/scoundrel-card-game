@@ -17,4 +17,4 @@ Watch in a browser or download a self-contained HTML file to play offline. No ac
 
 - [How to play Scoundrel](https://github.com/sy-zygy/scoundrel-card-game#how-to-play-scoundrel)
 - [The Berserker’s Run, complete playthrough](https://github.com/sy-zygy/scoundrel-card-game/blob/main/examples/berserkers-run.md)
-- [Install the ChatGPT plugin](https://github.com/sy-zygy/scoundrel-card-game#how-to-install-the-scoundrel-plugin)
+- [Install the ChatGPT or Claude plugin](https://github.com/sy-zygy/scoundrel-card-game#how-to-install-the-scoundrel-plugin)

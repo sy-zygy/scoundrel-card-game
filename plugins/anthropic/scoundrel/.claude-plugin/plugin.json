@@ -1,0 +1,23 @@
+{
+  "name": "scoundrel",
+  "displayName": "Scoundrel Dungeon Card Game",
+  "version": "0.1.0",
+  "description": "Play Scoundrel, a solo roguelike card game, with Claude as your dungeon master. Deal your own cards or let Claude shuffle a virtual deck. Tracks combat, health, weapons and score. An independent adaptation of the 2011 card game by Zach Gage and Kurt Bieg.",
+  "author": {
+    "name": "Sy Zygy",
+    "url": "https://github.com/sy-zygy"
+  },
+  "homepage": "https://sy-zygy.github.io/scoundrel-card-game/",
+  "repository": "https://github.com/sy-zygy/scoundrel-card-game",
+  "license": "MIT",
+  "keywords": [
+    "scoundrel",
+    "solo-card-game",
+    "roguelike",
+    "dungeon-crawler",
+    "solitaire",
+    "tabletop",
+    "narrator"
+  ],
+  "icon": "./assets/icon.png"
+}

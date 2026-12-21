@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scoundrel-narrator",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "author": {
     "name": "Sy Zygy"
   },
@@ -48,7 +48,7 @@
         ]
       },
       "publication": {
-        "release_notes": "The room display now shows the equipped weapon’s name beside its card and strike limit."
+        "release_notes": "Fixed a crash on Windows when the room display was printed."
       }
     }
   }

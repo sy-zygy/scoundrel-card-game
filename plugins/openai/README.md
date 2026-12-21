@@ -27,4 +27,4 @@ The [playtest guide](../../tests/PLAYTEST.md) covers voice, pacing, corrections 
 
 The packager derives `.codex-plugin/plugin.json` from the source `plugin.json` and verifies both manifests, the skill, helper and icon before writing to `dist/`. For a new release, update the version and release notes in the [source manifest](scoundrel-narrator/plugin.json), run the checks, copy the versioned ZIP into `downloads/` and update the download links in the [main README](../../README.md#openai) and [gallery](../../index.html). Keep old versioned links stable.
 
-The SHA-256 digest of [scoundrel-upload-0.2.4.zip](../../downloads/scoundrel-upload-0.2.4.zip) is `bf0867bcef8e71c34dc378fc0abf8e2a8c1239c1ff74091b7537540fe6b9542a`.
+The SHA-256 digest of [scoundrel-upload-0.2.5.zip](../../downloads/scoundrel-upload-0.2.5.zip) is `bad92adef0d281826eebae1f2c4373ce7730c64439c6076554439fd6d9bf8232`.

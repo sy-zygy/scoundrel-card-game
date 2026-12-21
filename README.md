@@ -20,6 +20,12 @@
 
 > For the most immersive experience, we recommend **Rowan** as your dungeon master’s voice.
 
+### Claude
+
+1. [Install the Scoundrel plugin](#anthropic).
+2. Start a new chat.
+3. Say **“Let’s play Scoundrel. You deal.”**
+
 ### Useful things to say
 
 | Say | What happens |
@@ -39,9 +45,9 @@ Watch animated shorts based on real playthroughs in the [Scoundrel screening roo
 
 ### OpenAI
 
-**[Download the ChatGPT plugin · v0.2.4 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.4.zip)** · [Install in Codex](plugins/openai/README.md#install-from-source) · [Source code](plugins/openai/scoundrel-narrator/)
+**[Download the ChatGPT plugin · v0.2.5 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-upload-0.2.5.zip)** · [Install in Codex](plugins/openai/README.md#install-from-source) · [Source code](plugins/openai/scoundrel-narrator/)
 
-1. Download `scoundrel-upload-0.2.4.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
+1. Download `scoundrel-upload-0.2.5.zip` from the link above and leave it zipped. GitHub’s **Code → Download ZIP** contains the whole repository.
 2. In [ChatGPT on the web](https://chatgpt.com/), open **Plugins → Add ZIP file**, choose the file and complete the installation if prompted.
 3. Start a new chat and say or type **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
 
@@ -50,6 +56,26 @@ If the plugin doesn’t start automatically, type **@** or select **+** and choo
 For your first run, try **“Teach me as we play. You deal.”** With a physical deck, try ChatGPT’s live voice mode so you can call out moves while keeping your hands on the cards.
 
 **Missing the upload option?** Availability depends on your account and workspace permissions. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). To update a ZIP installation, import the new version.
+
+### Anthropic
+
+**[Download the Claude plugin · v0.1.0 ZIP](https://github.com/sy-zygy/scoundrel-card-game/raw/refs/heads/main/downloads/scoundrel-claude-0.1.0.zip)** · [Install from source](plugins/anthropic/README.md#install-from-source) · [Source code](plugins/anthropic/scoundrel/)
+
+**In the Claude app**
+
+1. Download `scoundrel-claude-0.1.0.zip` from the link above and leave it zipped.
+2. In [Claude on the web](https://claude.ai/customize/plugins) or the desktop app, open **Customize → Plugins → Add → Upload plugin** and choose the file.
+3. Start a new chat and say **“Let’s play Scoundrel. You deal.”** For a [physical deck](#playing-with-a-physical-deck), say **“I’ll deal”** instead.
+
+The game needs code execution. If the plugin doesn’t start, check that it’s on under **Settings → Capabilities**.
+
+**In Claude Code**
+
+```
+/plugin install scoundrel --marketplace sy-zygy/scoundrel-card-game
+```
+
+Say **“Let’s play Scoundrel. You deal.”** or type `/scoundrel:play`. If Claude Code asks before each move, see [permission prompts](plugins/anthropic/README.md#permission-prompts-in-claude-code).
 
 ## How to play Scoundrel
 
@@ -113,7 +139,7 @@ In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword
 
 ## Frequently asked questions
 
-**Which AI platforms are supported?** [OpenAI](#openai) is the only platform with a released plugin. You can install it in ChatGPT or use the Codex CLI.
+**Which AI platforms are supported?** [OpenAI](#openai) and [Anthropic](#anthropic). You can play in ChatGPT, the Codex CLI, the Claude app or Claude Code.
 
 **Can I use a virtual deck without Python?** The virtual dealer needs a chat environment that can run Python 3 with SQLite and keep its files between turns. If that’s unavailable, you can still deal a physical deck and confirm the table as you go.
 
@@ -124,3 +150,7 @@ In Room 7 of *The Berserker’s Run*, the Scoundrel has 3 HP, a fresh Greatsword
 ## Credits
 
 **Sy Zygy** created this independent adaptation. **Zach Gage and Kurt Bieg** designed the original Scoundrel card game in 2011. [Read the designers’ rules (PDF)](https://www.stfj.net/art/2011/Scoundrel.pdf).
+
+## License
+
+The plugins, game engine, tools and documentation are available under the [MIT License](LICENSE). The license doesn’t cover the animated films in [`adventures/`](adventures/), including their artwork, audio and scripts.
