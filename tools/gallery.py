@@ -291,7 +291,7 @@ def text_catalog(catalog):
         "", "## Game and project", "",
         f"- [How to play Scoundrel]({REPO}#how-to-play-scoundrel)",
         f"- [The Berserker’s Run, complete playthrough]({REPO}/blob/main/examples/berserkers-run.md)",
-        f"- [Install the ChatGPT plugin]({REPO}#how-to-install-the-scoundrel-plugin)", "",
+        f"- [Install the ChatGPT or Claude plugin]({REPO}#how-to-install-the-scoundrel-plugin)", "",
     ])
     return "\n".join(lines)
 

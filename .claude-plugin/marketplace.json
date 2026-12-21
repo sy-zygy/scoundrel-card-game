@@ -1,0 +1,15 @@
+{
+  "name": "scoundrel-table",
+  "description": "Scoundrel, a solo roguelike card game with an AI dungeon master.",
+  "owner": {
+    "name": "Sy Zygy",
+    "url": "https://github.com/sy-zygy"
+  },
+  "plugins": [
+    {
+      "name": "scoundrel",
+      "source": "./plugins/anthropic/scoundrel",
+      "category": "Entertainment"
+    }
+  ]
+}
